@@ -1,0 +1,72 @@
+<style>
+    .pull-quote-background {
+        top: 2em !important;
+    }
+
+    @media (max-width: 600px) {
+        .pull-quote-background {
+            top: 0.25em !important;
+        }
+    }
+
+    blockquote.animate span {
+      font: inherit;
+      color: var(--color-bearcats-black);
+      font-size: calc(2.3em);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: .95px;
+      margin-bottom: 30px;
+      text-wrap: pretty;
+    }
+</style>
+<section class="p-1">
+    <div class="l-container">
+        <div class="pull-quote" style="margin-bottom: 0 !important;">
+            <blockquote class="animate" style="margin-bottom: 30px;">
+                <p>Dave and Wendy Herche’s belief in our historic basketball program is truly humbling. On behalf of a grateful university and an excited fan base, I extend our sincere thanks. This remarkable investment in UC’s future will elevate aspirations and expand opportunities for generations of student-athletes who proudly wear the Bearcats uniform.</p>
+            </blockquote>
+            <p class="pull-quote-attribution">
+                <span class="name-title-container">
+                    <span class="quote-name">Neville G. Pinto, PhD</span>
+                    <span class="quote-title">President, University of Cincinnati</span>
+                </span>
+            </p>
+            <div style="opacity:5%;" class="pull-quote-background bg-black"></div>
+        </div>
+    </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
+<script>
+// if ($(".pull-quote .animate").length !== 0) {
+  
+	document.addEventListener("DOMContentLoaded", () => {
+		gsap.registerPlugin(ScrollTrigger);
+
+		const textElements = document.querySelectorAll(".animate");
+
+		textElements.forEach(textElement => {
+			const text = textElement.textContent;
+			textElement.innerHTML = text.split("").map(char => `<span>${char}</span>`).join("");
+
+			const chars = textElement.querySelectorAll("span");
+
+			gsap.from(chars, {
+			scrollTrigger: {
+				trigger: textElement,
+				start: "top 90%",
+				end: "bottom 40%",
+				scrub: true,
+			},
+			color: "rgb(255 255 255 / 0%)",
+			stagger: 1.25,  // Delay between each character animation
+			duration: 15,
+			});
+		});
+	})
+
+// }
+</script>
